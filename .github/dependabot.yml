@@ -1,0 +1,26 @@
+version: 2
+
+# Go modules and action pins, each grouped into one PR a week. build.yml runs `go build` on every
+# pull request, so each PR gets a build check. Actions move by major tag, so majors are taken
+# there; read the PR rather than rubber-stamp it.
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      go:
+        patterns: ["*"]
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    labels:
+      - dependencies
+      - ci
